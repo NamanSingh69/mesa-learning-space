@@ -32,7 +32,8 @@ With too little room on the buses, waiting at stops makes things worse. The buse
 ## Run
 
 ```bash
-python experiment.py
+python experiment.py   # the first table
+python bus_numbers.py  # different numbers of buses
 pytest test_model.py
 ```
 
@@ -40,6 +41,10 @@ It needs the development version of Mesa 4.
 
 ## What I learned
 
-(Naman writes this.)
+Sweeping fleet sizes from 2 to 8 buses (averaged over 10 runs each), the biggest surprise was how little adding extra buses helps on its own. Eight buses without holding still left passengers waiting an average of 8.5 minutes, while just 3 buses with holding brought the mean wait down to 5.3 minutes. Once buses begin bunching, maintaining even headways matters far more than fleet size.
 
-AI use: (one sentence, agreed with Naman.)
+The trickiest shift was letting go of a tick-based `step` loop. Because passenger arrivals, boarding, and driving are all scheduled as discrete events, nothing actually happens inside `step`—it exists solely to collect data.
+
+Holding also hit a clear limit: once buses were capped at 20 seats, holding increased wait times instead of reducing them. Next, I would add peak-hour demand spikes—like the rush between classes—to test how holding behaves when buses are consistently hitting capacity.
+
+I used AI tools to build this model and its tests. I have read and checked the code.
